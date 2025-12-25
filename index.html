@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarjeta para Sergio - 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      overflow: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0d1b2a 0%, #1b3a4b 50%, #0d1b2a 100%);
+      font-family: 'Cormorant Garamond', serif;
+      padding: 20px;
+    }
+
+    .card-container {
+      width: 460px;
+      height: 680px;
+      perspective: 1000px;
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.8s;
+      cursor: pointer;
+    }
+
+    .card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .front, .back {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      border: 3px solid #d4af37;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 40px rgba(212,175,55,0.15);
+      overflow: hidden;
+    }
+
+    .front {
+      background: linear-gradient(160deg, #0f1c2e 0%, #162a3d 50%, #0d1b2a 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 35px;
+      z-index: 2;
+    }
+
+    .back {
+      background: linear-gradient(160deg, #0f1c2e 0%, #162a3d 50%, #0d1b2a 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+      transform: rotateY(180deg);
+      z-index: 1;
+    }
+
+    .corner {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      border-color: #d4af37;
+      border-style: solid;
+      opacity: 0.7;
+    }
+    .corner--tl { top: 12px; left: 12px; border-width: 2px 0 0 2px; }
+    .corner--tr { top: 12px; right: 12px; border-width: 2px 2px 0 0; }
+    .corner--bl { bottom: 12px; left: 12px; border-width: 0 0 2px 2px; }
+    .corner--br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
+
+    .front-content { text-align: center; }
+
+    .recipient {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      color: #f4e4bc;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+      opacity: 0.8;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 24px;
+      background: linear-gradient(135deg, #d4af37, #f4e4bc, #d4af37);
+      color: #0d1b2a;
+      font-family: 'Playfair Display', serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      border-radius: 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(212,175,55,0.4);
+    }
+
+    .title {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #d4af37;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      color: #f4e4bc;
+      font-style: italic;
+      margin-bottom: 22px;
+    }
+
+    .divider {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+      margin: 0 auto 22px;
+    }
+
+    .description {
+      font-size: 16px;
+      color: #c5d0db;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .highlight { color: #d4af37; font-weight: 600; }
+
+    .benefits { text-align: left; margin: 0 auto 22px; max-width: 340px; }
+
+    .benefits-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      color: #f4e4bc;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .benefit {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #e8e8e8;
+      line-height: 1.5;
+    }
+
+    .benefit-icon { color: #d4af37; font-size: 10px; margin-top: 5px; }
+
+    .hint {
+      position: absolute;
+      bottom: 18px;
+      font-size: 11px;
+      color: rgba(212,175,55,0.6);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .back-illustration { width: 100%; max-width: 340px; margin-bottom: 25px; }
+
+    .back-recipient {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: #f4e4bc;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+
+    .back-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #d4af37;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .back-message {
+      font-size: 18px;
+      color: #c5d0db;
+      text-align: center;
+      font-style: italic;
+    }
+
+    .back-year {
+      font-size: 14px;
+      color: #f4e4bc;
+      letter-spacing: 6px;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 500px) {
+      .card-container { width: 340px; height: 600px; }
+      .front { padding: 25px 20px; }
+      .title { font-size: 20px; }
+      .description, .benefit { font-size: 13px; }
+      .back-title { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card-container">
+    <div class="card" onclick="this.classList.toggle('flipped')">
+      
+      <!-- FRONT -->
+      <div class="front">
+        <div class="corner corner--tl"></div>
+        <div class="corner corner--tr"></div>
+        <div class="corner corner--bl"></div>
+        <div class="corner corner--br"></div>
+        
+        <div class="front-content">
+          <p class="recipient">✦ Para Ti ✦</p>
+          <div class="badge">Versión Premium</div>
+          <h1 class="title">Actualización Amistad 2026</h1>
+          <p class="subtitle">(Sin reembolso)</p>
+          <div class="divider"></div>
+          <p class="description">
+            Después de un 2025 inolvidable, me doy cuenta de lo 
+            <span class="highlight">afortunado que soy de tenerte cerca.</span><br><br>
+            Gracias por las risas y por ser parte de mi vida.
+          </p>
+          <p class="benefits-title">Este año 2026 el trato sigue igual:</p>
+          <div class="benefits">
+            <div class="benefit"><span class="benefit-icon">◆</span><span>12 meses de apoyo para lo que sea</span></div>
+            <div class="benefit"><span class="benefit-icon">◆</span><span>365 días para coleccionar buenos momentos</span></div>
+            <div class="benefit"><span class="benefit-icon">◆</span><span>Un suministro ilimitado de nuevos recuerdos inolvidables</span></div>
+          </div>
+        </div>
+        <span class="hint">← Toca para girar →</span>
+      </div>
+      
+      <!-- BACK -->
+      <div class="back">
+        <div class="corner corner--tl"></div>
+        <div class="corner corner--tr"></div>
+        <div class="corner corner--bl"></div>
+        <div class="corner corner--br"></div>
+        
+        <svg class="back-illustration" viewBox="0 0 400 350" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#d4af37"/>
+              <stop offset="50%" stop-color="#f4e4bc"/>
+              <stop offset="100%" stop-color="#d4af37"/>
+            </linearGradient>
+            <linearGradient id="teal" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1b3a4b"/>
+              <stop offset="100%" stop-color="#0d1b2a"/>
+            </linearGradient>
+            <linearGradient id="champagne" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f4e4bc"/>
+              <stop offset="100%" stop-color="#d4af37"/>
+            </linearGradient>
+          </defs>
+          
+          <g opacity="0.25">
+            <polygon points="200,175 160,0 240,0" fill="url(#gold)"/>
+            <polygon points="200,175 0,135 0,215" fill="url(#gold)"/>
+            <polygon points="200,175 160,350 240,350" fill="url(#gold)"/>
+            <polygon points="200,175 400,135 400,215" fill="url(#gold)"/>
+            <polygon points="200,175 50,30 110,0" fill="url(#gold)" opacity="0.5"/>
+            <polygon points="200,175 350,30 290,0" fill="url(#gold)" opacity="0.5"/>
+          </g>
+          
+          <g fill="url(#teal)" stroke="#d4af37" stroke-width="1.5">
+            <rect x="30" y="160" width="30" height="130" rx="2"/>
+            <polygon points="45,140 30,160 60,160" fill="#d4af37"/>
+            <rect x="75" y="120" width="45" height="170" rx="2"/>
+            <rect x="85" y="100" width="25" height="20"/>
+            <polygon points="97,80 80,100 115,100" fill="#d4af37"/>
+            <rect x="135" y="80" width="70" height="210" rx="3"/>
+            <rect x="150" y="50" width="40" height="30"/>
+            <rect x="160" y="25" width="20" height="25"/>
+            <polygon points="170,5 155,25 185,25" fill="#d4af37"/>
+            <g fill="#d4af37" opacity="0.5">
+              <rect x="145" y="100" width="6" height="10"/><rect x="157" y="100" width="6" height="10"/>
+              <rect x="169" y="100" width="6" height="10"/><rect x="181" y="100" width="6" height="10"/>
+              <rect x="145" y="120" width="6" height="10"/><rect x="157" y="120" width="6" height="10"/>
+              <rect x="169" y="120" width="6" height="10"/><rect x="181" y="120" width="6" height="10"/>
+            </g>
+            <rect x="220" y="110" width="45" height="180" rx="2"/>
+            <rect x="228" y="90" width="30" height="20"/>
+            <polygon points="243,70 220,90 265,90" fill="#d4af37"/>
+            <rect x="280" y="150" width="35" height="140" rx="2"/>
+            <polygon points="297,130 280,150 315,150" fill="#d4af37"/>
+            <rect x="330" y="170" width="40" height="120" rx="2"/>
+            <rect x="340" y="155" width="20" height="15"/>
+            <polygon points="350,140 335,155 365,155" fill="#d4af37"/>
+          </g>
+          
+          <g fill="none" stroke="#d4af37" stroke-width="1.5" opacity="0.4">
+            <circle cx="45" cy="310" r="20"/><circle cx="45" cy="310" r="12"/>
+            <circle cx="355" cy="310" r="25"/><circle cx="355" cy="310" r="15"/>
+          </g>
+          
+          <g transform="translate(200,260)">
+            <g transform="rotate(-12)">
+              <ellipse cx="-25" cy="-70" rx="18" ry="30" fill="none" stroke="url(#gold)" stroke-width="2.5"/>
+              <ellipse cx="-25" cy="-70" rx="14" ry="24" fill="url(#champagne)" opacity="0.35"/>
+              <line x1="-25" y1="-40" x2="-25" y2="5" stroke="url(#gold)" stroke-width="3"/>
+              <ellipse cx="-25" cy="10" rx="15" ry="5" fill="none" stroke="url(#gold)" stroke-width="2.5"/>
+              <circle cx="-30" cy="-60" r="2" fill="#f4e4bc" opacity="0.8"/>
+              <circle cx="-22" cy="-75" r="1.5" fill="#f4e4bc" opacity="0.6"/>
+              <circle cx="-27" cy="-85" r="2" fill="#f4e4bc" opacity="0.7"/>
+            </g>
+            <g transform="rotate(12)">
+              <ellipse cx="25" cy="-70" rx="18" ry="30" fill="none" stroke="url(#gold)" stroke-width="2.5"/>
+              <ellipse cx="25" cy="-70" rx="14" ry="24" fill="url(#champagne)" opacity="0.35"/>
+              <line x1="25" y1="-40" x2="25" y2="5" stroke="url(#gold)" stroke-width="3"/>
+              <ellipse cx="25" cy="10" rx="15" ry="5" fill="none" stroke="url(#gold)" stroke-width="2.5"/>
+              <circle cx="20" cy="-65" r="2" fill="#f4e4bc" opacity="0.8"/>
+              <circle cx="28" cy="-80" r="1.5" fill="#f4e4bc" opacity="0.6"/>
+              <circle cx="23" cy="-90" r="2" fill="#f4e4bc" opacity="0.7"/>
+            </g>
+            <g fill="#f4e4bc">
+              <polygon points="0,-105 -2,-112 0,-108 2,-112"/>
+              <circle cx="0" cy="-103" r="3" opacity="0.9"/>
+              <circle cx="-8" cy="-108" r="2" opacity="0.6"/>
+              <circle cx="8" cy="-108" r="2" opacity="0.6"/>
+            </g>
+          </g>
+          
+          <path d="M 40,40 Q 200,10 360,40" fill="none" stroke="#d4af37" stroke-width="1.5" opacity="0.5"/>
+          <path d="M 5,5 L 40,5 L 40,8 L 8,8 L 8,40 L 5,40 Z" fill="#d4af37" opacity="0.4"/>
+          <path d="M 395,5 L 360,5 L 360,8 L 392,8 L 392,40 L 395,40 Z" fill="#d4af37" opacity="0.4"/>
+        </svg>
+        
+        <h2 class="back-title">¡Feliz Año Nuevo!</h2>
+        <p class="back-message">Por muchos más momentos juntos.<br>Un abrazo fuerte, Ramón ✨</p>
+        <p class="back-year">✦ 2026 ✦</p>
+      </div>
+      
+    </div>
+  </div>
+</body>
+</html>
